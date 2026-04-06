@@ -15,6 +15,24 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                    
+                    @role('UMKM')
+                    <flux:sidebar.item icon="user-circle" :href="route('umkm.profile')" :current="request()->routeIs('umkm.profile')" wire:navigate>
+                        Profil Usaha
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="document-text" :href="route('umkm.financing.list')" :current="request()->routeIs('umkm.financing.*')" wire:navigate>
+                        Pengajuan Pembiayaan
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="calculator" :href="route('simulator')" :current="request()->routeIs('simulator')" wire:navigate>
+                        Simulasi Bunga
+                    </flux:sidebar.item>
+                    @endrole
+
+                    @hasanyrole('Verifikator|Analis|Approver')
+                    <flux:sidebar.item icon="clipboard-document-check" :href="route('approval.list')" :current="request()->routeIs('approval.*') || request()->routeIs('financing.detail')" wire:navigate>
+                        Review Pembiayaan
+                    </flux:sidebar.item>
+                    @endhasanyrole
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
