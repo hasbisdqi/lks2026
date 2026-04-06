@@ -33,6 +33,12 @@
                         Review Pembiayaan
                     </flux:sidebar.item>
                     @endhasanyrole
+
+                    @role('Admin')
+                    <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
+                        Manajemen Pengguna
+                    </flux:sidebar.item>
+                    @endrole
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

@@ -18,6 +18,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('approval.list');
 
     Route::livewire('financings/{financing}/detail', 'financing-detail')->name('financing.detail');
+
+    // Admin Routes
+    Route::livewire('admin/users', 'admin.user-management')
+        ->middleware('role:Admin')
+        ->name('admin.users');
 });
 
 require __DIR__.'/settings.php';

@@ -61,7 +61,7 @@ new class extends \Livewire\Component {
                                     <flux:badge size="sm" color="{{ $financing->status->color() }}">{{ $financing->status->label() }}</flux:badge>
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <flux:button variant="ghost" size="sm" icon="eye">Detail</flux:button>
+                                    <flux:button variant="ghost" size="sm" icon="eye" :href="route('financing.detail', $financing->id)" wire:navigate>Detail</flux:button>
                                 </td>
                             </tr>
                         @endforeach
